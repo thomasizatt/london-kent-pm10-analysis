@@ -1,6 +1,3 @@
-
-
-
 filename_Roc = "Rochester_AirQualityDataHourly_2018-2021_clean.csv"
 filename_Mar = "Marylebone_AirQualityDataHourly_2018-2021_clean.csv"
 filename_Weather = "Weather_data_hourly_Heathrow-Airport.csv"
@@ -10,14 +7,15 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
+import pathlib
 
-df_Roc = pd.read_csv(filename_Roc, skiprows = 4, index_col = "Date Time")
-df_Mar = pd.read_csv(filename_Mar, skiprows = 4, index_col = "Date Time")
+df_Roc = pd.read_csv(pathlib.Path(__file__).resolve().parent / filename_Roc, skiprows = 4, index_col = "Date Time")
+df_Mar = pd.read_csv(pathlib.Path(__file__).resolve().parent / filename_Mar, skiprows = 4, index_col = "Date Time")
 #Loads csv files into panda dataframes, skips the first 4 rows as they are preamble 
 #sets the "Date time" column as the index
 
-df_Mar.index = pd.to_datetime(df_Mar.index, dayfirst=True)
-df_Roc.index = pd.to_datetime(df_Roc.index, dayfirst=True)
+df_Mar.index = pd.to_datetime(df_Mar.index)
+df_Roc.index = pd.to_datetime(df_Roc.index)
 #Converts the index to date time format where day is first, makes it easier when sorting/operating with times
 
 
@@ -305,8 +303,8 @@ plt.show()
 
 
 
-df_weather = pd.read_csv("Weather_data_hourly_Heathrow-Airport.csv",index_col="Date_Hour")
-df_weather.index = pd.to_datetime(df_weather.index, dayfirst=True)
+df_weather = pd.read_csv(pathlib.Path(__file__).resolve().parent / "Weather_data_hourly_Heathrow-Airport.csv",index_col="Date_Hour")
+df_weather.index = pd.to_datetime(df_weather.index)
 df_weather = df_weather.loc["2018-01-01":"2021-02-28"]
 #Loads weather data, sets the Date_Hour column as a datetime index and aligns the time period with that of our previous datasets
 
@@ -515,3 +513,4 @@ plt.show()
 
 #Outputs the number of data points in each Beaufort category
 print(windspeed_counts)
+
